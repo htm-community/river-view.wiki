@@ -19,6 +19,16 @@ module.exports = function(config, body, url, fieldCallback, propertyCallback) {
 };
 ```
 
+We will get to the callbacks in a minute...
+
 # Step Four: Write a config
 
-Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml). Each URL in `sources` is called at the `interval` specified and the response body text is sent to your [parser](#Step-Two-Write-a-parser).
+Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml). Each URL in `sources` is called at the `interval` specified and the response body text is sent to your [parser](#Step-Two-Write-a-parser). You must provide a list of `fields` and `properties`. 
+
+### Fields
+
+Fields are the keys to values within your data that change over time. For example, the fields for traffic paths might be `speed` and `travelTime`. These are temporal data labels, and it is expected that your parser will provide values for these fields every time it is called.
+
+### Properties
+
+Properties are like meta data. They are perceived as being static, but they may change over time. You have the opportunity to update them every time your parser is called if you want.
