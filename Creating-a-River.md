@@ -27,8 +27,27 @@ Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/
 
 ### Fields
 
-Fields are the keys to values within your data that change over time. For example, the fields for traffic paths might be `speed` and `travelTime`. These are temporal data labels, and it is expected that your parser will provide values for these fields every time it is called.
+Fields are the keys to values within your data that change over time. For example, the fields for traffic paths might be `speed` and `travelTime`. These are temporal data labels, and it is expected that your parser will provide values for these fields every time it is called. Example fields from the [`nyc-traffic` river config](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml):
 
+```yml
+fields:
+  - Speed
+  - TravelTime
+```
 ### Properties
 
-Properties are like meta data. They are perceived as being static, but they may change over time. You have the opportunity to update them every time your parser is called if you want.
+Properties are like meta data. They are perceived as being static, but they may change over time. You have the opportunity to update them every time your parser is called if you want. Example properties from the [`nyc-traffic` river config]((https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml)):
+
+```yml
+properties:
+  - Borough
+  - linkName
+  - linkId
+  - linkPoints
+  - Owner
+  - Transcom_id
+```
+
+Step Five: Send Data
+
+You push data into **River View** by calling the `fieldCallback` and `propertyCallback` callbacks in your [parser]().
