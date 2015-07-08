@@ -23,7 +23,7 @@ We will get to the callbacks in a minute...
 
 # Step Four: Write a config
 
-Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml). Each URL in `sources` is called at the `interval` specified and the response body text is sent to your [parser](#Step-Two-Write-a-parser). You must provide a list of `fields` and `properties`. 
+Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml). Each URL in `sources` is called at the `interval` specified and the response body text is sent to your [parser](#step-three-write-a-parser). You must provide a list of `fields` and `properties`. 
 
 ### Fields
 
@@ -50,4 +50,4 @@ properties:
 
 Step Five: Send Data
 
-You push data into **River View** by calling the `fieldCallback` and `propertyCallback` callbacks in your [parser]().
+You push data into **River View** by calling the `fieldCallback` and `propertyCallback` callbacks in your [parser](#step-three-write-a-parser).
