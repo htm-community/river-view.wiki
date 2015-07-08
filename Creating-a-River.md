@@ -59,10 +59,10 @@ fieldCallback(error, id, timestamp, fieldValues);
 ```
 
 Where:
-- `error` (Error) is any error that occurred while parsing the data that prevented completion (when specified, this should be the only argument given)
-- `id` (string) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
-- `timestamp` (integer) is the UNIX timestamp (**NOT** with milliseconds!) for the data (**MUST** match the `timezone` string in the [config](#step-four-write-a-config)
-- `fieldValues` (array) is the actual scalar data values corresponding to the [fields](#fields) defined in the [config](#step-four-write-a-config) (example: for a traffic config containing the fields `[Speed, TravelTime]`, the data should look something like `[23.1, 100]`
+- `error` (`Error`) is any error that occurred while parsing the data that prevented completion (when specified, this should be the only argument given)
+- `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
+- `timestamp` (`integer`) is the UNIX timestamp (**NOT** with milliseconds!) for the data (**MUST** match the `timezone` string in the [config](#step-four-write-a-config)
+- `fieldValues` (`array`) is the actual scalar data values corresponding to the [fields](#fields) defined in the [config](#step-four-write-a-config) (example: for a traffic config containing the fields `[Speed, TravelTime]`, the data should look something like `[23.1, 100]`
 
 ### Sending Static Data (properties)
 
@@ -71,6 +71,6 @@ propertyCallback(error, id, dataProperties);
 ```
 
 Where:
-- `error` (Error) is any error that occurred while parsing the data that prevented completion (when specified, this should be the only argument given)
-- `id` (string) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
-- `dataProperties` (object) is a key/value object with keys matching the [properties](#properties) defined in the [config](#step-four-write-a-config)
+- `error` (`Error`) is any error that occurred while parsing the data that prevented completion (when specified, this should be the only argument given)
+- `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
+- `dataProperties` (`object`) is a key/value object with keys matching the [properties](#properties) defined in the [config](#step-four-write-a-config)
