@@ -1,5 +1,3 @@
-# ☠ don't do this it's not ready ☠
-
 # Step One: Find a public data source on the internet
 
 Find a URL that contains useful or interesting data. It must be public (no authentication). This data should change over time. An HTTP request is sent to each URL, and the response body is passed to your parser.
