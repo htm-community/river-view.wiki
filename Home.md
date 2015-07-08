@@ -1,1 +1,2 @@
-[Creating a River](Creating-a-River)
+- [Creating a River](Creating-a-River)
+- [Redis Storage Schema](Redis-Storage-Schema)
