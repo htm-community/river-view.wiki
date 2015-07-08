@@ -19,7 +19,7 @@ module.exports = function(config, body, url, fieldCallback, propertyCallback) {
 };
 ```
 
-We will get to the callbacks in a minute...
+We will [get to the callbacks](#step-five-send-data) in a minute...
 
 # Step Four: Write a config
 
@@ -48,6 +48,6 @@ properties:
   - Transcom_id
 ```
 
-Step Five: Send Data
+# Step Five: Send Data
 
 You push data into **River View** by calling the `fieldCallback` and `propertyCallback` callbacks in your [parser](#step-three-write-a-parser).
