@@ -74,3 +74,7 @@ Where:
 - `error` (`Error`) is any error that occurred while parsing the data that prevented completion (when specified, this should be the only argument given)
 - `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
 - `dataProperties` (`object`) is a key/value object with keys matching the [properties](#properties) defined in the [config](#step-four-write-a-config)
+
+# Step Seven: Create a Pull Request
+
+After testing your _river_ out locally using a local Redis instance, you should create a new pull request against this repository containing your `parser.js` and `config.yml` in the new directory you created in [step two](#step-two-name-it). Your PR will be reviewed and tested before being merged. Once merged, your new _river_ will go live on the next deployment. 
