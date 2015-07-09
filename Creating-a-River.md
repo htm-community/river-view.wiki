@@ -32,12 +32,12 @@ fields:
   - Speed
   - TravelTime
 ```
-### Properties
+### Metadata
 
-Properties are like meta data. They are perceived as being static, but they may change over time. You have the opportunity to update them every time your parser is called if you want. Example properties from the [`nyc-traffic` river config]((https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml)):
+Information about the data. You have the opportunity to update them every time your parser is called if you want. Example properties from the [`nyc-traffic` river config]((https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml)):
 
 ```yml
-properties:
+metadata:
   - Borough
   - linkName
   - linkId
@@ -48,12 +48,12 @@ properties:
 
 # Step Five: Send Data
 
-You push data into **River View** by calling the `fieldCallback` and `propertyCallback` callbacks in your [parser](#step-three-write-a-parser).
+You push data into **River View** by calling the `temporalDataCallback` and `metaDataCallback` callbacks in your [parser](#step-three-write-a-parser).
 
 ### Sending Temporal Data (field data)
 
 ```
-fieldCallback(error, id, timestamp, fieldValues);
+temporalDataCallback(error, id, timestamp, fieldValues);
 ```
 
 Where:
@@ -62,16 +62,16 @@ Where:
 - `timestamp` (`integer`) is the UNIX timestamp (**NOT** with milliseconds!) for the data (**MUST** match the `timezone` string in the [config](#step-four-write-a-config)
 - `fieldValues` (`array`) is the actual scalar data values corresponding to the [fields](#fields) defined in the [config](#step-four-write-a-config) (example: for a traffic config containing the fields `[Speed, TravelTime]`, the data should look something like `[23.1, 100]`
 
-### Sending Static Data (properties)
+### Sending Static Data (metadata)
 
 ```
-propertyCallback(error, id, dataProperties);
+metaDataCallback(error, id, metadata);
 ```
 
 Where:
 - `error` (`Error`) is any error that occurred while parsing the data that prevented completion (when specified, this should be the only argument given)
 - `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
-- `dataProperties` (`object`) is a key/value object with keys matching the [properties](#properties) defined in the [config](#step-four-write-a-config)
+- `metadata` (`object`) is a key/value object with keys matching the [metadata](#metadata) defined in the [config](#step-four-write-a-config)
 
 # Step Seven: Create a Pull Request
 
