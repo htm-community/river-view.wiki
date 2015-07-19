@@ -71,6 +71,44 @@ Where:
 - `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
 - `metadata` (`object`) is a key/value object with keys matching the [metadata](#metadata) defined in the [config](#step-four-write-a-config)
 
-# Step Seven: Create a Pull Request
+# Step Seven: Test It
+
+There is a test you can run that will exercise your new River:
+
+    node test-river.js <river-name>
+
+... where `<river-name>` is the same as the directory name of your river. You should see output like this:
+
+```
+∙ node test-river.js dummy
+Testing river dummy
+
+
+  river directory
+    ✓ exists
+    ✓ has a config.yml
+    ✓ has a parser.js
+
+  river config
+    ✓ is valid YAML
+    ✓ has a name
+    ✓ has a description
+    ✓ has an author
+    ✓ has an email
+    ✓ has a valid timezone
+    ✓ has at least one source
+    ✓ sources all resolve to working URLs (2301ms)
+    ✓ has at least one field
+
+  river parser
+    ✓ parse script exports a function
+    when passed a live response body
+      ✓ calls the temporalDataCallback with data matching config (1005ms)
+      ✓ calls the metadataCallback with JSON-parseable data (1004ms)
+
+
+  15 passing (4s)
+```
+# Step Eight: Create a Pull Request
 
 After testing your _river_ out locally using a local Redis instance, you should create a new pull request against this repository containing your `parser.js` and `config.yml` in the new directory you created in [step two](#step-two-name-it). Your PR will be reviewed and tested before being merged. Once merged, your new _river_ will go live on the next deployment. 
