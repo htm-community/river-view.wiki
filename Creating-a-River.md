@@ -1,25 +1,32 @@
-# Step One: Find a public data source on the internet
+# Table of Contents
+- [How to Build a River](#how-to-build-a-river)
+- [Gotchas](#gotchas)
+
+# How to Build a River
+
+## Step One: Find a public data source on the internet
 
 Find a URL that contains useful or interesting data. It must be public (no authentication). This data should change over time. An HTTP request is sent to each URL, and the response body is passed to your parser.
 
-# Step Two: Name it
+## Step Two: Name it
 
 Create a directory in `/rivers` and name it something unique. This is where all the rivers go.
 
-# Step Three: Write a parser
+## Step Three: Write a parser
 
 Write a JavaScript function called `parse.js` that parses the response body and extracts a stream of data over time. [See an example parser for NYC Traffic data](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/parser.js). The function looks like this:
 
 ```javascript
-module.exports = function(config, body, url, temporalDataCallback, metaDataCallback) {
+module.exports = function(body, options, temporalDataCallback, metaDataCallback) {
     // 1. parse the body
     // 2. call the callbacks with data
+    // options contains "config" and "url"
 };
 ```
 
 We will [get to the callbacks](#step-five-send-data) in a minute...
 
-# Step Four: Write a config
+## Step Four: Write a config
 
 Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml). Each URL in `sources` is called at the `interval` specified and the response body text is sent to your [parser](#step-three-write-a-parser). You must provide a list of `fields` and `properties`. 
 
@@ -46,7 +53,7 @@ metadata:
   - Transcom_id
 ```
 
-# Step Five: Send Data
+## Step Five: Send Data
 
 You push data into **River View** by calling the `temporalDataCallback` and `metaDataCallback` callbacks in your [parser](#step-three-write-a-parser).
 
@@ -71,7 +78,7 @@ Where:
 - `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
 - `metadata` (`object`) is a key/value object with keys matching the [metadata](#metadata) defined in the [config](#step-four-write-a-config)
 
-# Step Seven: Test It
+## Step Seven: Test It
 
 There is a test you can run that will exercise your new River:
 
@@ -109,6 +116,11 @@ Testing river dummy
 
   15 passing (4s)
 ```
-# Step Eight: Create a Pull Request
+## Step Eight: Create a Pull Request
 
 After testing your _river_ out locally using a local Redis instance, you should create a new pull request against this repository containing your `parser.js` and `config.yml` in the new directory you created in [step two](#step-two-name-it). Your PR will be reviewed and tested before being merged. Once merged, your new _river_ will go live on the next deployment. 
+
+# Gotchas
+
+- `interval` must be more than 1 minute
+- `expires` must be less than 6 months
