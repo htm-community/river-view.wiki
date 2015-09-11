@@ -26,6 +26,8 @@ module.exports = function(body, options, temporalDataCallback, metaDataCallback)
 
 We will [get to the callbacks](#step-five-send-data) in a minute...
 
+> **NOTE**: You may also create an [`initialize`](River-Initializers) function if you need to build your own source URL list, or run some process on River View startup. 
+
 ## Step Four: Write a config
 
 Put it in `config.yml` [like this](https://github.com/rhyolight/river-view/blob/master/rivers/nyc-traffic/config.yml). Each URL in `sources` is called at the `interval` specified and the response body text is sent to your [parser](#step-three-write-a-parser). You must provide a list of `fields` and `properties`. 
