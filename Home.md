@@ -1,3 +1,3 @@
 - [Creating a River](Creating-a-River)
-  - [Expected Data Format](Expected-Data-Format)
-- [Redis Storage Schema](Redis-Storage-Schema)
+  - [River Initializers](River-Initializers)
+  - [River Utilities](River-Utilities)
