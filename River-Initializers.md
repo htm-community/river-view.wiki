@@ -13,3 +13,5 @@ module.exports = {
 ```
 
 The `parse` function will be the same as described in [Creating a River](Creating-a-River#step-three-write-a-parser).
+
+The `initialize` function may also return a list of URLs representing the data sources for your river. In this case, the list of URLs will override the `sources` value in the [configuration file](Creating-a-River#step-four-write-a-config). You can see an example of this strategy in the [airnow `initialize` function](https://github.com/nupic-community/river-view/blob/master/rivers/airnow/parser.js#L61-L69).
