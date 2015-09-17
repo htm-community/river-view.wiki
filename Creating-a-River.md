@@ -57,27 +57,27 @@ metadata:
 
 ## Step Five: Send Data
 
-You push data into **River View** by calling the `temporalDataCallback` and `metaDataCallback` callbacks in your [parser](#step-three-write-a-parser).
+You push data into **River View** by calling the `temporalDataCallback` and `metaDataCallback` callbacks in your [parser](#step-three-write-a-parser) with data for one Stream in the River.
 
 ### Sending Temporal Data (field data)
 
 ```
-temporalDataCallback(id, timestamp, fieldValues);
+temporalDataCallback(streamId, timestamp, fieldValues);
 ```
 
 Where:
-- `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
+- `streamId` (`string`) is the unique identifier for the Stream being updated with new data (example: an id to a traffic route)
 - `timestamp` (`integer`) is the UNIX timestamp (**NOT** with milliseconds!) for the data (**MUST** match the `timezone` string in the [config](#step-four-write-a-config)
 - `fieldValues` (`array`) is the actual scalar data values corresponding to the [fields](#fields) defined in the [config](#step-four-write-a-config) (example: for a traffic config containing the fields `[Speed, TravelTime]`, the data should look something like `[23.1, 100]`
 
 ### Sending Static Data (metadata)
 
 ```
-metaDataCallback(id, metadata);
+metaDataCallback(streamId, metadata);
 ```
 
 Where:
-- `id` (`string`) is the unique identifier for the data object being updated with new data (example: an id to a traffic route)
+- `streamId` (`string`) is the unique identifier for the Stream being updated with new data (example: an id to a traffic route)
 - `metadata` (`object`) is a key/value object with keys matching the [metadata](#metadata) defined in the [config](#step-four-write-a-config)
 
 ## Step Seven: Test It
@@ -100,7 +100,6 @@ Testing river dummy
 
   river config
     ✓ is valid YAML
-    ✓ has a name
     ✓ has a description
     ✓ has an author
     ✓ has an email
