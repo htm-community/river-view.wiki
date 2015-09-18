@@ -4,7 +4,7 @@
 
 # How to Build a River
 
-Here is a live-coding screencast of a new river being created, if you're the "learn by example" type...
+Here is a live-coding screencast of a [new river being created](http://data.numenta.org/chicago-311/meta.html), if you're the "learn by example" type...
 
 [![Creating a River](http://img.youtube.com/vi/YiLdufbdvfk/hqdefault.jpg)](http://www.youtube.com/watch?v=YiLdufbdvfk)
 
