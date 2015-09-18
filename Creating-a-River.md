@@ -4,6 +4,10 @@
 
 # How to Build a River
 
+Here is a live-coding screencast of a new river being created, if you're the "learn by example" type...
+
+[![Creating a River](http://img.youtube.com/vi/YiLdufbdvfk/hqdefault.jpg)](http://www.youtube.com/watch?v=YiLdufbdvfk)
+
 ## Step One: Find a public data source on the internet
 
 Find a URL that contains useful or interesting data. It must be public (no authentication). This data should change over time. An HTTP request is sent to each URL, and the response body is passed to your parser.
